@@ -25,7 +25,14 @@ A derived dataset in the [OMOP Common Data Model](https://ohdsi.github.io/Common
 | Table | Detail |
 |---|---|
 | [person](schema/Person.md) | One row per patient: year and month of birth, gender, race and ethnicity (as OMOP concepts and as source values), location, primary care provider and care site |
+| [observation_period](schema/ObservationPeriod.md) | Spans of time in which the patient's clinical events are expected to be recorded: start and end dates, and the source of the period |
+| [condition_occurrence](schema/ConditionOccurrence.md) | Diagnoses, signs and symptoms: condition concept and source code, start and end dates, condition status, stop reason, provider and visit |
+| [drug_exposure](schema/DrugExposure.md) | Drugs given, prescribed or dispensed: drug concept and source code, start and end dates, quantity, days supply, route, dose unit, provider and visit |
+| [procedure_occurrence](schema/ProcedureOccurrence.md) | Diagnostic and therapeutic procedures: procedure concept and source code, start and end dates, modifier, quantity, provider and visit |
+| [measurement](schema/Measurement.md) | Structured results, such as laboratory tests and vital signs: measurement concept and source code, date, value (number or concept), unit, normal range, provider and visit |
+| [observation](schema/Observation.md) | Other clinical facts, such as medical history, family history and lifestyle: observation concept and source code, date, value (number, text or concept), qualifier, unit, provider and visit |
 | [death](schema/Death.md) | Up to one row per patient: date and time of death, type of death record, cause of death (as an OMOP concept and as a source value) |
+| [specimen](schema/Specimen.md) | Biological samples: specimen concept, date, quantity and unit, anatomic site and disease status |
 
 More OMOP CDM tables will be added over time.
 
