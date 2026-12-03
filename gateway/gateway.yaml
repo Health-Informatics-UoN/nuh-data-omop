@@ -3,7 +3,7 @@ team_id: 74
 team_name: Nottingham University Hospitals - NHS Trust
 # Status each release publishes with: DRAFT (unlisted, but readable by anyone with the ID)
 # or ACTIVE (listed in the public catalogue).
-status: DRAFT
+status: ACTIVE
 # Set these from the job log after running gateway-create.yml once.
-dataset_id: null
-pid: null
+dataset_id: 2103
+pid: 95f656ee-a1bd-43ad-9df8-8f5302c00b3b
