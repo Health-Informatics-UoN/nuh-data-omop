@@ -331,6 +331,26 @@ classes:
       specimen_id:
         identifier: true
 
+  CdmSource:
+    description: >-
+      The CDM_SOURCE table contains detail about the source database and the process
+      used to transform the data into the OMOP Common Data Model.
+    tree_root: true
+    annotations:
+      sql_table: cdm_source
+    slots:
+      - cdm_source_name
+      - cdm_source_abbreviation
+      - cdm_holder
+      - source_description
+      - source_documentation_reference
+      - cdm_etl_reference
+      - source_release_date
+      - cdm_release_date
+      - cdm_version
+      - cdm_version_concept_id
+      - vocabulary_version
+
 slots:
   # Shared across tables
   person_id:
@@ -1484,3 +1504,100 @@ slots:
     annotations:
       sql_column: disease_status_source_value
       sql_type: varchar(50)
+
+  # CdmSource
+  cdm_source_name:
+    description: The name of the CDM instance.
+    range: string
+    required: true
+    annotations:
+      sql_column: cdm_source_name
+      sql_type: varchar(255)
+
+  cdm_source_abbreviation:
+    description: The abbreviation of the CDM instance.
+    range: string
+    required: true
+    annotations:
+      sql_column: cdm_source_abbreviation
+      sql_type: varchar(25)
+
+  cdm_holder:
+    description: The holder of the CDM instance.
+    range: string
+    required: true
+    annotations:
+      sql_column: cdm_holder
+      sql_type: varchar(255)
+
+  source_description:
+    description: The description of the CDM instance.
+    range: string
+    required: false
+    annotations:
+      sql_column: source_description
+      sql_type: TEXT
+
+  source_documentation_reference:
+    description: >-
+      Refers to a publication or web resource describing the source data, e.g. a data
+      dictionary.
+    range: string
+    required: false
+    annotations:
+      sql_column: source_documentation_reference
+      sql_type: varchar(255)
+
+  cdm_etl_reference:
+    description: Version of the ETL script used, e.g. a link to the Git release.
+    range: string
+    required: false
+    annotations:
+      sql_column: cdm_etl_reference
+      sql_type: varchar(255)
+
+  source_release_date:
+    description: >-
+      The date the data was extracted from the source system. In some systems that is
+      the same as the date the ETL was run. Typically the latest event date in the
+      source is on the source_release_date.
+    range: date
+    required: true
+    annotations:
+      sql_column: source_release_date
+      sql_type: date
+
+  cdm_release_date:
+    description: >-
+      The date the ETL script was completed. Typically this is after the
+      source_release_date.
+    range: date
+    required: true
+    annotations:
+      sql_column: cdm_release_date
+      sql_type: date
+
+  cdm_version:
+    description: Version of the OMOP CDM used, as a string, e.g. v5.4.
+    range: string
+    required: false
+    annotations:
+      sql_column: cdm_version
+      sql_type: varchar(10)
+
+  cdm_version_concept_id:
+    description: The concept that represents the version of the CDM.
+    range: integer
+    required: true
+    annotations:
+      sql_column: cdm_version_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  vocabulary_version:
+    description: Version of the OMOP standardised vocabularies loaded.
+    range: string
+    required: true
+    annotations:
+      sql_column: vocabulary_version
+      sql_type: varchar(20)

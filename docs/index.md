@@ -33,6 +33,7 @@ A derived dataset in the [OMOP Common Data Model](https://ohdsi.github.io/Common
 | [observation](schema/Observation.md) | Other clinical facts, such as medical history, family history and lifestyle: observation concept and source code, date, value (number, text or concept), qualifier, unit, provider and visit |
 | [death](schema/Death.md) | Up to one row per patient: date and time of death, type of death record, cause of death (as an OMOP concept and as a source value) |
 | [specimen](schema/Specimen.md) | Biological samples: specimen concept, date, quantity and unit, anatomic site and disease status |
+| [cdm_source](schema/CdmSource.md) | Metadata about the dataset: the source, the CDM holder, source and CDM release dates, CDM version and vocabulary version |
 
 More OMOP CDM tables will be added over time.
 
