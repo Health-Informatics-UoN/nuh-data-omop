@@ -75,8 +75,9 @@ def build_records(schema_path: str, root: Path) -> list[Record]:
 # Each format is (fieldnames in output order, mapper from a build_records() record to a CSV row).
 FORMATS: dict[str, tuple[list[str], Callable[[Record], Record]]] = {
     "datadict": (
-        ["field", "type", "cardinality", "description", "permitted_values"],
+        ["table", "field", "type", "cardinality", "description", "permitted_values"],
         lambda r: {
+            "table": r["class_name"],
             "field": r["field"],
             "type": r["type"],
             "cardinality": r["cardinality"],

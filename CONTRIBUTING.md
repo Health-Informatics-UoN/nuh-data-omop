@@ -16,17 +16,20 @@ uv sync --group dev
 
 The schema lives at `schemas/omop.yaml` as a LinkML YAML file. It holds every OMOP CDM table in the dataset.
 
-> **Note:** The schema has no tables yet. Until it has at least one `tree_root` class, the Gateway check fails and `scripts/gen_datadict.py` stops with an error.
-
 ### Adding a table
 
 Each OMOP CDM table is a LinkML class with `tree_root: true`. The data dictionary CSVs and the HDR UK Gateway metadata make one table from each `tree_root` class.
 
-1. Add a class under `classes:` in `schemas/omop.yaml`. Use the OMOP CDM table name (for example `person` or `visit_occurrence`). Give it a `description` and set `tree_root: true`.
-2. List its columns under the class's `slots:`, with the OMOP CDM field names.
+Use the OMOP CDM v5.4 DDL and the [OHDSI CDM v5.4 documentation](https://ohdsi.github.io/CommonDataModel/cdm54.html) for the columns, types and descriptions.
+
+1. Add a class under `classes:` in `schemas/omop.yaml`. Name it in CamelCase (for example `VisitOccurrence`) and put the OMOP table name in a `sql_table` annotation (for example `visit_occurrence`). Give it a `description` and set `tree_root: true`.
+2. List its columns under the class's `slots:`, with the OMOP CDM field names. Give each slot `sql_column` and `sql_type` annotations, and set `required: true` for the CDM's required fields.
 3. Reuse a slot that already exists (for example `person_id`) when the column means the same thing. Add a new slot under `slots:` only for a new column.
-4. Do not give the class the same name as the schema (`omop`). The generated docs then miss some `.md` files.
-5. Add the table to `docs/index.md`.
+4. For the table's primary key, set `identifier: true` in the class's `slot_usage`.
+5. For a foreign key to a table in the schema, set `range` to that table's class in the class's `slot_usage`. For example, `Death` sets `person_id` to `range: Person`. In the data dictionary, the column's type is then the table name (`Person`), not `integer`.
+6. For a foreign key to a table that is not in the schema yet (for example `concept`), use `range: integer` and a `foreign_key` annotation such as `concept.concept_id`. When you add that table, change the `range` to its class.
+7. Do not give the class the same name as the schema (`omop`). The generated docs then miss some `.md` files.
+8. Add the table to `docs/index.md`.
 
 ### Linting the schema
 

@@ -37,6 +37,301 @@ default_range: string
 imports:
   - linkml:types
 
-# Tables are not described yet. Add one class per OMOP CDM table, each with
-# `tree_root: true`: the data dictionary CSVs and the HDR UK Gateway metadata make
-# one table from each tree_root class. See CONTRIBUTING.md.
+# One class per OMOP CDM table (CDM v5.4). Each table class has `tree_root: true`:
+# the data dictionary CSVs and the HDR UK Gateway metadata make one table from each
+# tree_root class. Descriptions follow the OHDSI CDM v5.4 documentation:
+# https://ohdsi.github.io/CommonDataModel/cdm54.html
+#
+# How the tables link:
+# - A column that holds the same thing in several tables (for example person_id) is
+#   one slot under `slots:`, listed in each class that has it.
+# - `slot_usage` changes a shared slot in one class only. Person uses it to make
+#   person_id the primary key (identifier: true). Death uses it to make person_id a
+#   foreign key to Person (range: Person).
+# - A foreign key to a table that is not in this schema yet (concept, location,
+#   provider, care_site) has range integer and a `foreign_key` annotation. When that
+#   table is added, change the range to the table's class.
+classes:
+  Person:
+    description: >-
+      This table serves as the central identity management for all Persons in the
+      database. It contains records that uniquely identify each person or patient,
+      and some demographic information.
+    tree_root: true
+    annotations:
+      sql_table: person
+    slots:
+      - person_id
+      - gender_concept_id
+      - year_of_birth
+      - month_of_birth
+      - day_of_birth
+      - birth_datetime
+      - race_concept_id
+      - ethnicity_concept_id
+      - location_id
+      - provider_id
+      - care_site_id
+      - person_source_value
+      - gender_source_value
+      - gender_source_concept_id
+      - race_source_value
+      - race_source_concept_id
+      - ethnicity_source_value
+      - ethnicity_source_concept_id
+    slot_usage:
+      person_id:
+        identifier: true
+
+  Death:
+    description: >-
+      The death domain contains the clinical event for how and when a Person dies.
+      A person can have up to one record if the source system contains evidence
+      about the Death.
+    tree_root: true
+    annotations:
+      sql_table: death
+    slots:
+      - person_id
+      - death_date
+      - death_datetime
+      - death_type_concept_id
+      - cause_concept_id
+      - cause_source_value
+      - cause_source_concept_id
+    slot_usage:
+      person_id:
+        range: Person
+        description: >-
+          The Person who died. A foreign key to person_id in the Person table.
+
+slots:
+  # Shared across tables
+  person_id:
+    description: >-
+      A unique identifier for each person. It is assumed that every person with a
+      different unique identifier is in fact a different person and should be
+      treated independently.
+    range: integer
+    required: true
+    annotations:
+      sql_column: person_id
+      sql_type: integer
+
+  # Person
+  gender_concept_id:
+    description: >-
+      The biological sex at birth of the Person, as a standard concept in the Gender
+      domain. This field should not be used to study gender identity issues.
+    range: integer
+    required: true
+    annotations:
+      sql_column: gender_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  year_of_birth:
+    description: The year of birth of the Person. Compute age using year_of_birth.
+    range: integer
+    required: true
+    annotations:
+      sql_column: year_of_birth
+      sql_type: integer
+
+  month_of_birth:
+    description: The month of birth of the Person, where the source gives it.
+    range: integer
+    required: false
+    annotations:
+      sql_column: month_of_birth
+      sql_type: integer
+
+  day_of_birth:
+    description: The day of the month of birth of the Person, where the source gives it.
+    range: integer
+    required: false
+    annotations:
+      sql_column: day_of_birth
+      sql_type: integer
+
+  birth_datetime:
+    description: The date and time of birth of the Person, where the source gives it.
+    range: datetime
+    required: false
+    annotations:
+      sql_column: birth_datetime
+      sql_type: TIMESTAMP
+
+  race_concept_id:
+    description: >-
+      The race or ethnic background of the Person, as a standard concept in the
+      Race domain.
+    range: integer
+    required: true
+    annotations:
+      sql_column: race_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  ethnicity_concept_id:
+    description: >-
+      Ethnicity as defined by the US Office of Management and Budget, as a standard
+      concept in the Ethnicity domain. It distinguishes only between "Hispanic" and
+      "Not Hispanic"; races and ethnic backgrounds are in race_concept_id.
+    range: integer
+    required: true
+    annotations:
+      sql_column: ethnicity_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  location_id:
+    description: >-
+      The physical address of the Person: the last known location of the person.
+    range: integer
+    required: false
+    annotations:
+      sql_column: location_id
+      sql_type: integer
+      foreign_key: location.location_id
+
+  provider_id:
+    description: The last known primary care provider (General Practitioner) of the Person.
+    range: integer
+    required: false
+    annotations:
+      sql_column: provider_id
+      sql_type: integer
+      foreign_key: provider.provider_id
+
+  care_site_id:
+    description: The Care Site where the Provider typically provides the primary care.
+    range: integer
+    required: false
+    annotations:
+      sql_column: care_site_id
+      sql_type: integer
+      foreign_key: care_site.care_site_id
+
+  person_source_value:
+    description: >-
+      The identifier of the Person in the source data, used to link back to persons
+      in the source data. Typically used for error checking of ETL logic.
+    range: string
+    required: false
+    annotations:
+      sql_column: person_source_value
+      sql_type: varchar(50)
+
+  gender_source_value:
+    description: >-
+      The biological sex of the Person from the source data. For reference only, not
+      for standard analytics.
+    range: string
+    required: false
+    annotations:
+      sql_column: gender_source_value
+      sql_type: varchar(50)
+
+  gender_source_concept_id:
+    description: The concept for the source gender value. Due to the small number of options, this tends to be zero.
+    range: integer
+    required: false
+    annotations:
+      sql_column: gender_source_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  race_source_value:
+    description: >-
+      The race of the Person from the source data. For reference only, not for
+      standard analytics.
+    range: string
+    required: false
+    annotations:
+      sql_column: race_source_value
+      sql_type: varchar(50)
+
+  race_source_concept_id:
+    description: The concept for the source race value. Due to the small number of options, this tends to be zero.
+    range: integer
+    required: false
+    annotations:
+      sql_column: race_source_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  ethnicity_source_value:
+    description: >-
+      The ethnicity of the Person from the source data. For reference only, not for
+      standard analytics.
+    range: string
+    required: false
+    annotations:
+      sql_column: ethnicity_source_value
+      sql_type: varchar(50)
+
+  ethnicity_source_concept_id:
+    description: The concept for the source ethnicity value. Due to the small number of options, this tends to be zero.
+    range: integer
+    required: false
+    annotations:
+      sql_column: ethnicity_source_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  # Death
+  death_date:
+    description: The date the Person died.
+    range: date
+    required: true
+    annotations:
+      sql_column: death_date
+      sql_type: date
+
+  death_datetime:
+    description: The date and time the Person died, where the source gives it.
+    range: datetime
+    required: false
+    annotations:
+      sql_column: death_datetime
+      sql_type: TIMESTAMP
+
+  death_type_concept_id:
+    description: >-
+      The provenance of the death record, i.e. where it came from, as a concept in
+      the Type Concept domain.
+    range: integer
+    required: false
+    annotations:
+      sql_column: death_type_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  cause_concept_id:
+    description: The standard concept for the Person's cause of death, if available.
+    range: integer
+    required: false
+    annotations:
+      sql_column: cause_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  cause_source_value:
+    description: The source code for the cause of death, if available.
+    range: string
+    required: false
+    annotations:
+      sql_column: cause_source_value
+      sql_type: varchar(50)
+
+  cause_source_concept_id:
+    description: >-
+      The concept for the source cause of death code, if that code is in the OMOP
+      vocabularies (not necessarily a standard concept).
+    range: integer
+    required: false
+    annotations:
+      sql_column: cause_source_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id

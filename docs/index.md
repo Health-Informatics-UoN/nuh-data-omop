@@ -20,7 +20,14 @@ A derived dataset in the [OMOP Common Data Model](https://ohdsi.github.io/Common
 | [Cancer Outcomes and Services Dataset (COSD)](https://health-informatics-uon.github.io/nuh-data-cosd/) | The cancer care pathway: referral, diagnosis, staging, treatment and outcomes |
 | [Electronic Patient Record (EPR)](https://health-informatics-uon.github.io/nuh-data-epr/) | Core patient-level data, such as demographics |
 
-**Tables:** the OMOP CDM tables in this dataset will be described here.
+**Tables:**
+
+| Table | Detail |
+|---|---|
+| [person](schema/Person.md) | One row per patient: year and month of birth, gender, race and ethnicity (as OMOP concepts and as source values), location, primary care provider and care site |
+| [death](schema/Death.md) | Up to one row per patient: date and time of death, type of death record, cause of death (as an OMOP concept and as a source value) |
+
+More OMOP CDM tables will be added over time.
 
 **Coding standards:** OMOP CDM, OMOP standard vocabularies
 
