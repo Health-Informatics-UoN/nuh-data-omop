@@ -13,6 +13,14 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/CdmSource/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/ConditionOccurrence/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
          <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/Curie/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
@@ -41,6 +49,10 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/DrugExposure/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
          <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/Float/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
@@ -57,6 +69,10 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/Measurement/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
          <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/Ncname/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
@@ -69,11 +85,27 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/Observation/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/ObservationPeriod/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
          <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/Person/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/ProcedureOccurrence/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
          <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/Sparqlpath/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/Specimen/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
@@ -90,6 +122,14 @@
     </url>
     <url>
          <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/Uriorcurie/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/anatomic_site_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/anatomic_site_source_value/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
@@ -113,7 +153,83 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/cdm_etl_reference/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/cdm_holder/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/cdm_release_date/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/cdm_source_abbreviation/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/cdm_source_name/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/cdm_version/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/cdm_version_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/condition_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/condition_end_date/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/condition_end_datetime/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/condition_occurrence_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/condition_source_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/condition_source_value/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/condition_start_date/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/condition_start_datetime/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/condition_status_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/condition_status_source_value/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/condition_type_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
          <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/day_of_birth/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/days_supply/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
@@ -126,6 +242,54 @@
     </url>
     <url>
          <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/death_type_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/disease_status_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/disease_status_source_value/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/dose_unit_source_value/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/drug_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/drug_exposure_end_date/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/drug_exposure_end_datetime/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/drug_exposure_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/drug_exposure_start_date/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/drug_exposure_start_datetime/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/drug_source_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/drug_source_value/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/drug_type_concept_id/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
@@ -157,11 +321,119 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/lot_number/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/meas_event_field_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/measurement_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/measurement_date/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/measurement_datetime/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/measurement_event_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/measurement_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/measurement_source_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/measurement_source_value/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/measurement_time/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/measurement_type_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/modifier_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/modifier_source_value/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
          <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/month_of_birth/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/obs_event_field_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/observation_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/observation_date/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/observation_datetime/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/observation_event_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/observation_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/observation_period_end_date/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/observation_period_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/observation_period_start_date/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/observation_source_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/observation_source_value/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/observation_type_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
          <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/omop/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/operator_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/period_type_concept_id/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
@@ -173,7 +445,55 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/procedure_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/procedure_date/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/procedure_datetime/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/procedure_end_date/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/procedure_end_datetime/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/procedure_occurrence_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/procedure_source_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/procedure_source_value/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/procedure_type_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
          <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/provider_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/qualifier_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/qualifier_source_value/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/quantity/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
@@ -186,6 +506,118 @@
     </url>
     <url>
          <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/race_source_value/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/range_high/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/range_low/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/refills/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/route_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/route_source_value/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/sig/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/source_description/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/source_documentation_reference/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/source_release_date/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/specimen_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/specimen_date/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/specimen_datetime/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/specimen_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/specimen_source_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/specimen_source_value/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/specimen_type_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/stop_reason/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/unit_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/unit_source_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/unit_source_value/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/value_as_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/value_as_number/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/value_as_string/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/value_source_value/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/verbatim_end_date/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/visit_detail_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/visit_occurrence_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/vocabulary_version/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
