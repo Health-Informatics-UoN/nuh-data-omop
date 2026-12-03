@@ -1,0 +1,42 @@
+id: https://health-informatics-uon.github.io/nuh-data-omop/schema
+name: omop
+title: NUH OMOP Common Data Model Dataset (OMOP)
+description: >-
+  Research data from Nottingham University Hospitals NHS Trust in the OMOP
+  Common Data Model (CDM). It is derived from the NUH SACT, COSD and EPR
+  datasets, which are mapped to the OMOP CDM tables and standard vocabularies.
+
+license: https://opensource.org/license/mit
+
+created_by: https://github.com/Health-Informatics-UoN
+
+annotations:
+  data_custodian: Nottingham University Hospitals NHS Trust
+  created_by_name: Nottingham University Hospitals NHS Trust
+  geographic_coverage: Nottinghamshire, England
+  data_standards: OMOP
+  access_request_type: Data Access Request
+  access_status: In Progress
+
+keywords:
+  - OMOP
+  - common data model
+  - oncology
+  - electronic patient record
+  - NHS
+  - Nottingham
+  - clinical
+
+prefixes:
+  linkml: https://w3id.org/linkml/
+  omop: https://health-informatics-uon.github.io/nuh-data-omop/schema/
+
+default_prefix: omop
+default_range: string
+
+imports:
+  - linkml:types
+
+# Tables are not described yet. Add one class per OMOP CDM table, each with
+# `tree_root: true`: the data dictionary CSVs and the HDR UK Gateway metadata make
+# one table from each tree_root class. See CONTRIBUTING.md.

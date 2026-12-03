@@ -1,0 +1,17 @@
+# Creates the dataset on the HDR UK Gateway. Run it once from the Actions tab, then add
+# the dataset_id and pid from the job log to gateway/gateway.yaml and commit.
+# It refuses to run once gateway.yaml has a dataset_id.
+name: Create Gateway dataset
+
+on:
+  workflow_dispatch:
+
+jobs:
+  gateway:
+    uses: health-informatics-uon/workflows/.github/workflows/gateway.yml@1.11.1
+    permissions:
+      contents: read
+    with:
+      create: true
+      version: 0.0.0 # the first release publishes the real version
+    secrets: inherit

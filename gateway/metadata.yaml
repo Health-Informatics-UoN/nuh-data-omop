@@ -1,0 +1,87 @@
+# Catalogue fields for the HDR UK Health Data Research Gateway, in HDRUK 4.1.0 shape.
+# The structural metadata (tables, columns, permitted values) is generated from
+# schemas/omop.yaml, so it isn't repeated here. The publish tool also fills identifier,
+# version (the release version), issued, modified, revisions and summary.dataCustodian.
+#
+# Everything here is public once published, including as a DRAFT (readable by ID).
+# Field guidance: https://github.com/HDRUK/schemata-2/tree/master/hdr_schemata/models/HDRUK/4.1.0
+#
+
+
+summary:
+  title: NUH OMOP Common Data Model Dataset
+  abstract: >-
+    Research data from Nottingham University Hospitals NHS Trust in the OMOP Common Data
+    Model, derived from the NUH SACT, COSD and EPR datasets and mapped to OMOP standard
+    vocabularies.
+  contactPoint: andy.rae@nottingham.ac.uk
+  populationSize: 2100000
+  # doiName: add the Zenodo DOI here after the first Zenodo release.
+  keywords:
+    - OMOP
+    - common data model
+    - oncology
+    - electronic patient record
+    - NHS
+    - Nottingham
+    - clinical
+
+documentation:
+  description: >-
+    A pseudonymised research view in the OMOP Common Data Model (CDM). It is derived from
+    three NUH datasets: Systemic Anti-Cancer Therapy (SACT), the Cancer Outcomes and
+    Services Dataset (COSD) and the Electronic Patient Record (EPR). Their data is mapped
+    to the OMOP CDM tables and to OMOP standard vocabularies, so it can be analysed with
+    OHDSI tools and combined with other OMOP datasets. The full data dictionary is at
+    https://health-informatics-uon.github.io/nuh-data-omop/. Access requires a data access
+    request.
+
+coverage:
+  spatial: Nottinghamshire, England
+  typicalAgeRangeMin: 18
+  typicalAgeRangeMax: 115
+
+provenance:
+  origin:
+    purpose: [Care]
+    source: [EPR]
+    collectionSource:
+      - Secondary care - In-patients
+      - Secondary care - Outpatients
+    datasetType:
+      - name: Health and disease
+        subTypes: [Cancer, Others]
+  temporal:
+    publishingFrequency: TODO one of Static, Irregular, Continuous, Annual, Quarterly, Monthly, ...
+    startDate: "2020-01-01"
+    # No endDate for an ongoing dataset: HDRUK allows "CONTINUOUS", but the Gateway's
+    # translation (TRASER, to GWDM 2.2) rejects it.
+    timeLag: 2-6 months
+
+accessibility:
+  access:
+    accessRights: https://health-informatics-uon.github.io/FAIRdata4Research/
+    accessServiceCategory: TRE/SDE
+    jurisdiction: [GB-ENG]
+    dataController: Nottingham University Hospitals NHS Trust
+  formatAndStandards:
+    vocabularyEncodingScheme: [SNOMED CT]
+    conformsTo: [OMOP]
+    language: [en]
+    format: [CSV]
+
+# The datasets this one is derived from. The Gateway matches each entry by url (the
+# dataset ID at the end), then pid, then title. Links show on this dataset's page only.
+enrichmentAndLinkage:
+  derivedFrom:
+    - title: NUH Systemic Anti-Cancer Therapy Dataset (SACT)
+      pid: 7327f7cd-1976-459f-983b-90e328aa22bb
+      url: https://healthdatagateway.org/en/dataset/2095
+    - title: NUH Cancer Outcomes and Services Dataset (COSD)
+      pid: ed079495-ec79-4ca7-9512-08e0a6f53ead
+      url: https://healthdatagateway.org/en/dataset/2100
+    - title: NUH Electronic Patient Record Dataset (EPR)
+      pid: 7176798e-91a5-40c9-bf7b-11c1b295f0ec
+      url: https://healthdatagateway.org/en/dataset/2102
+
+observations: []

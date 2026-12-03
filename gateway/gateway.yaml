@@ -1,0 +1,9 @@
+# HDR UK Gateway settings for this dataset.
+team_id: 74
+team_name: Nottingham University Hospitals - NHS Trust
+# Status each release publishes with: DRAFT (unlisted, but readable by anyone with the ID)
+# or ACTIVE (listed in the public catalogue).
+status: DRAFT
+# Set these from the job log after running gateway-create.yml once.
+dataset_id: null
+pid: null
