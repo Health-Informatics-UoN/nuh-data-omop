@@ -8,7 +8,7 @@ The pages here describe the dataset's structure: its tables, fields, data types,
 
 ## Dataset
 
-### [OMOP Common Data Model (OMOP)](schema/index.md)
+### [OMOP Common Data Model](schema/index.md)
 
 A derived dataset in the [OMOP Common Data Model](https://ohdsi.github.io/CommonDataModel/). It is made from the NUH source datasets below, which are mapped to the OMOP CDM tables and standard vocabularies.
 
@@ -30,4 +30,4 @@ A derived dataset in the [OMOP Common Data Model](https://ohdsi.github.io/Common
 
 | Dataset | Geography | Start | End | Frequency |
 |---|---|---|---|---|
-| OMOP | Nottinghamshire, England | TBC | Ongoing | TBC |
+| OMOP | Nottinghamshire, England | 2020-01-01 | Ongoing | Quarterly |

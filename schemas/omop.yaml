@@ -1,6 +1,6 @@
 id: https://health-informatics-uon.github.io/nuh-data-omop/schema
 name: omop
-title: NUH OMOP Common Data Model Dataset (OMOP)
+title: NUH OMOP Common Data Model Dataset
 description: >-
   Research data from Nottingham University Hospitals NHS Trust in the OMOP
   Common Data Model (CDM). It is derived from the NUH SACT, COSD and EPR

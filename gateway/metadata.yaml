@@ -16,7 +16,7 @@ summary:
     vocabularies.
   contactPoint: andy.rae@nottingham.ac.uk
   populationSize: 2100000
-  # doiName: add the Zenodo DOI here after the first Zenodo release.
+  doiName: 10.5281/zenodo.24784039
   keywords:
     - OMOP
     - common data model
@@ -52,7 +52,7 @@ provenance:
       - name: Health and disease
         subTypes: [Cancer, Others]
   temporal:
-    publishingFrequency: TODO one of Static, Irregular, Continuous, Annual, Quarterly, Monthly, ...
+    publishingFrequency: Quarterly
     startDate: "2020-01-01"
     # No endDate for an ongoing dataset: HDRUK allows "CONTINUOUS", but the Gateway's
     # translation (TRASER, to GWDM 2.2) rejects it.

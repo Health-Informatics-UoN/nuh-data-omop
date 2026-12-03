@@ -1,8 +1,6 @@
 # NUH OMOP Research Metadata
 
-<!-- Add the DOI badge after the first Zenodo release:
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXXX)
--->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24784039.svg)](https://doi.org/10.5281/zenodo.24784039)
 [![MIT License][license-badge]][repo]
 [![Repo][github-badge]][repo]
 [![Releases][releases-badge]][releases]
