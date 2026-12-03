@@ -26,10 +26,11 @@ Use the OMOP CDM v5.4 DDL and the [OHDSI CDM v5.4 documentation](https://ohdsi.g
 2. List its columns under the class's `slots:`, with the OMOP CDM field names. Give each slot `sql_column` and `sql_type` annotations, and set `required: true` for the CDM's required fields.
 3. Reuse a slot that already exists (for example `person_id`) when the column means the same thing. Add a new slot under `slots:` only for a new column.
 4. For the table's primary key, set `identifier: true` in the class's `slot_usage`.
-5. For a foreign key to a table in the schema, set `range` to that table's class in the class's `slot_usage`. For example, `Death` sets `person_id` to `range: Person`. In the data dictionary, the column's type is then the table name (`Person`), not `integer`.
+5. For a foreign key to a table in the schema, set the slot's `range` to that table's class. For example, the shared `person_id` slot has `range: Person`, so every table that lists it links to `Person`. `Person` itself changes it back to `range: integer` and `identifier: true` in its `slot_usage`. In the data dictionary, a foreign key column's type is the table name (`Person`), not `integer`.
 6. For a foreign key to a table that is not in the schema yet (for example `concept`), use `range: integer` and a `foreign_key` annotation such as `concept.concept_id`. When you add that table, change the `range` to its class.
-7. Do not give the class the same name as the schema (`omop`). The generated docs then miss some `.md` files.
-8. Add the table to `docs/index.md`.
+7. If a shared column has a different type or meaning in one table, change it in that class's `slot_usage`. For example, `quantity` is `NUMERIC` in most tables but `integer` in `ProcedureOccurrence`.
+8. Do not give the class the same name as the schema (`omop`). The generated docs then miss some `.md` files.
+9. Add the table to `docs/index.md`.
 
 ### Linting the schema
 

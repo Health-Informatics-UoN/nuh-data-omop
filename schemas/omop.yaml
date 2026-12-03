@@ -45,12 +45,15 @@ imports:
 # How the tables link:
 # - A column that holds the same thing in several tables (for example person_id) is
 #   one slot under `slots:`, listed in each class that has it.
+# - The shared person_id slot is a foreign key to Person (range: Person), because
+#   every other table points to Person.
 # - `slot_usage` changes a shared slot in one class only. Person uses it to make
-#   person_id the primary key (identifier: true). Death uses it to make person_id a
-#   foreign key to Person (range: Person).
-# - A foreign key to a table that is not in this schema yet (concept, location,
-#   provider, care_site) has range integer and a `foreign_key` annotation. When that
-#   table is added, change the range to the table's class.
+#   person_id its primary key (range: integer, identifier: true). Each table also
+#   uses it to mark its own primary key, for example drug_exposure_id.
+# - A foreign key to a table that is not in this schema yet (concept, provider,
+#   visit_occurrence, visit_detail, location, care_site) has range integer and a
+#   `foreign_key` annotation. When that table is added, change the range to the
+#   table's class.
 classes:
   Person:
     description: >-
@@ -81,13 +84,214 @@ classes:
       - ethnicity_source_concept_id
     slot_usage:
       person_id:
+        range: integer
+        identifier: true
+        description: >-
+          A unique identifier for each person. It is assumed that every person with
+          a different unique identifier is in fact a different person and should be
+          treated independently.
+      provider_id:
+        description: >-
+          The last known primary care provider (General Practitioner) of the Person.
+
+  ObservationPeriod:
+    description: >-
+      This table contains records which define spans of time during which two
+      conditions are expected to hold: (i) Clinical Events that happened to the
+      Person are recorded in the Event tables, and (ii) absence of records indicate
+      such Events did not occur during this span of time.
+    tree_root: true
+    annotations:
+      sql_table: observation_period
+    slots:
+      - observation_period_id
+      - person_id
+      - observation_period_start_date
+      - observation_period_end_date
+      - period_type_concept_id
+    slot_usage:
+      observation_period_id:
+        identifier: true
+
+  ConditionOccurrence:
+    description: >-
+      This table contains records of Events of a Person suggesting the presence of a
+      disease or medical condition stated as a diagnosis, a sign, or a symptom,
+      which is either observed by a Provider or reported by the patient.
+    tree_root: true
+    annotations:
+      sql_table: condition_occurrence
+    slots:
+      - condition_occurrence_id
+      - person_id
+      - condition_concept_id
+      - condition_start_date
+      - condition_start_datetime
+      - condition_end_date
+      - condition_end_datetime
+      - condition_type_concept_id
+      - condition_status_concept_id
+      - stop_reason
+      - provider_id
+      - visit_occurrence_id
+      - visit_detail_id
+      - condition_source_value
+      - condition_source_concept_id
+      - condition_status_source_value
+    slot_usage:
+      condition_occurrence_id:
+        identifier: true
+
+  DrugExposure:
+    description: >-
+      This table captures records about the exposure to a Drug ingested or otherwise
+      introduced into the body. Drugs include prescription and over-the-counter
+      medicines, vaccines, and large-molecule biologic therapies.
+    tree_root: true
+    annotations:
+      sql_table: drug_exposure
+    slots:
+      - drug_exposure_id
+      - person_id
+      - drug_concept_id
+      - drug_exposure_start_date
+      - drug_exposure_start_datetime
+      - drug_exposure_end_date
+      - drug_exposure_end_datetime
+      - verbatim_end_date
+      - drug_type_concept_id
+      - stop_reason
+      - refills
+      - quantity
+      - days_supply
+      - sig
+      - route_concept_id
+      - lot_number
+      - provider_id
+      - visit_occurrence_id
+      - visit_detail_id
+      - drug_source_value
+      - drug_source_concept_id
+      - route_source_value
+      - dose_unit_source_value
+    slot_usage:
+      drug_exposure_id:
+        identifier: true
+
+  ProcedureOccurrence:
+    description: >-
+      This table contains records of activities or processes ordered by, or carried
+      out by, a healthcare provider on the patient with a diagnostic or therapeutic
+      purpose.
+    tree_root: true
+    annotations:
+      sql_table: procedure_occurrence
+    slots:
+      - procedure_occurrence_id
+      - person_id
+      - procedure_concept_id
+      - procedure_date
+      - procedure_datetime
+      - procedure_end_date
+      - procedure_end_datetime
+      - procedure_type_concept_id
+      - modifier_concept_id
+      - quantity
+      - provider_id
+      - visit_occurrence_id
+      - visit_detail_id
+      - procedure_source_value
+      - procedure_source_concept_id
+      - modifier_source_value
+    slot_usage:
+      quantity:
+        range: integer
+        description: >-
+          The number of times the procedure occurred. If omitted, a single procedure
+          is assumed.
+        annotations:
+          sql_type: integer
+      procedure_occurrence_id:
+        identifier: true
+
+  Measurement:
+    description: >-
+      The MEASUREMENT table contains records of Measurements, i.e. structured values
+      (numerical or categorical) obtained through systematic and standardized
+      examination or testing of a Person or Person's sample. It contains both orders
+      and results of such Measurements as laboratory tests, vital signs and
+      quantitative findings from pathology reports.
+    tree_root: true
+    annotations:
+      sql_table: measurement
+    slots:
+      - measurement_id
+      - person_id
+      - measurement_concept_id
+      - measurement_date
+      - measurement_datetime
+      - measurement_time
+      - measurement_type_concept_id
+      - operator_concept_id
+      - value_as_number
+      - value_as_concept_id
+      - unit_concept_id
+      - range_low
+      - range_high
+      - provider_id
+      - visit_occurrence_id
+      - visit_detail_id
+      - measurement_source_value
+      - measurement_source_concept_id
+      - unit_source_value
+      - unit_source_concept_id
+      - value_source_value
+      - measurement_event_id
+      - meas_event_field_concept_id
+    slot_usage:
+      measurement_id:
+        identifier: true
+
+  Observation:
+    description: >-
+      The OBSERVATION table captures clinical facts about a Person obtained in the
+      context of examination, questioning or a procedure. Any data that cannot be
+      represented by any other domains, such as social and lifestyle facts, medical
+      history, family history, etc. are recorded here.
+    tree_root: true
+    annotations:
+      sql_table: observation
+    slots:
+      - observation_id
+      - person_id
+      - observation_concept_id
+      - observation_date
+      - observation_datetime
+      - observation_type_concept_id
+      - value_as_number
+      - value_as_string
+      - value_as_concept_id
+      - qualifier_concept_id
+      - unit_concept_id
+      - provider_id
+      - visit_occurrence_id
+      - visit_detail_id
+      - observation_source_value
+      - observation_source_concept_id
+      - unit_source_value
+      - qualifier_source_value
+      - value_source_value
+      - observation_event_id
+      - obs_event_field_concept_id
+    slot_usage:
+      observation_id:
         identifier: true
 
   Death:
     description: >-
-      The death domain contains the clinical event for how and when a Person dies.
-      A person can have up to one record if the source system contains evidence
-      about the Death.
+      The death domain contains the clinical event for how and when a Person dies. A
+      person can have up to one record if the source system contains evidence about
+      the Death.
     tree_root: true
     annotations:
       sql_table: death
@@ -99,24 +303,161 @@ classes:
       - cause_concept_id
       - cause_source_value
       - cause_source_concept_id
+
+  Specimen:
+    description: >-
+      The specimen domain contains the records identifying biological samples from a
+      person.
+    tree_root: true
+    annotations:
+      sql_table: specimen
+    slots:
+      - specimen_id
+      - person_id
+      - specimen_concept_id
+      - specimen_type_concept_id
+      - specimen_date
+      - specimen_datetime
+      - quantity
+      - unit_concept_id
+      - anatomic_site_concept_id
+      - disease_status_concept_id
+      - specimen_source_id
+      - specimen_source_value
+      - unit_source_value
+      - anatomic_site_source_value
+      - disease_status_source_value
     slot_usage:
-      person_id:
-        range: Person
-        description: >-
-          The Person who died. A foreign key to person_id in the Person table.
+      specimen_id:
+        identifier: true
+
+  CdmSource:
+    description: >-
+      The CDM_SOURCE table contains detail about the source database and the process
+      used to transform the data into the OMOP Common Data Model.
+    tree_root: true
+    annotations:
+      sql_table: cdm_source
+    slots:
+      - cdm_source_name
+      - cdm_source_abbreviation
+      - cdm_holder
+      - source_description
+      - source_documentation_reference
+      - cdm_etl_reference
+      - source_release_date
+      - cdm_release_date
+      - cdm_version
+      - cdm_version_concept_id
+      - vocabulary_version
 
 slots:
   # Shared across tables
   person_id:
     description: >-
-      A unique identifier for each person. It is assumed that every person with a
-      different unique identifier is in fact a different person and should be
-      treated independently.
-    range: integer
+      The Person this record is for. A foreign key to person_id in the Person table.
+    range: Person
     required: true
     annotations:
       sql_column: person_id
       sql_type: integer
+
+  provider_id:
+    description: >-
+      The provider associated with the record, for example the provider who made the
+      diagnosis, wrote the prescription, performed the procedure or recorded the
+      result.
+    range: integer
+    required: false
+    annotations:
+      sql_column: provider_id
+      sql_type: integer
+      foreign_key: provider.provider_id
+
+  stop_reason:
+    description: >-
+      The reason, as given in the source data, that the record stopped. For a
+      condition, why it is no longer valid (the condition may still be occurring).
+      For a drug, why the person stopped the medication, for example regimen
+      completed or changed.
+    range: string
+    required: false
+    annotations:
+      sql_column: stop_reason
+      sql_type: varchar(20)
+
+  visit_occurrence_id:
+    description: The visit during which the event occurred.
+    range: integer
+    required: false
+    annotations:
+      sql_column: visit_occurrence_id
+      sql_type: integer
+      foreign_key: visit_occurrence.visit_occurrence_id
+
+  visit_detail_id:
+    description: >-
+      The visit detail record (for example a stay on one ward or unit) during which
+      the event occurred. The visit_occurrence_id reflects the overall hospital
+      stay.
+    range: integer
+    required: false
+    annotations:
+      sql_column: visit_detail_id
+      sql_type: integer
+      foreign_key: visit_detail.visit_detail_id
+
+  quantity:
+    description: >-
+      The quantity, as given in the source data. For a drug, the amount of drug
+      given or dispensed. For a specimen, the amount of specimen collected.
+    range: float
+    required: false
+    annotations:
+      sql_column: quantity
+      sql_type: NUMERIC
+
+  value_as_number:
+    description: The numerical value of the result, if available.
+    range: float
+    required: false
+    annotations:
+      sql_column: value_as_number
+      sql_type: NUMERIC
+
+  value_as_concept_id:
+    description: The categorical value of the result, as a standard concept, if available.
+    range: integer
+    required: false
+    annotations:
+      sql_column: value_as_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  unit_concept_id:
+    description: The unit of the value or quantity, as a standard concept in the Unit domain.
+    range: integer
+    required: false
+    annotations:
+      sql_column: unit_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  unit_source_value:
+    description: The verbatim value from the source data that represents the unit.
+    range: string
+    required: false
+    annotations:
+      sql_column: unit_source_value
+      sql_type: varchar(50)
+
+  value_source_value:
+    description: The verbatim result value from the source data.
+    range: string
+    required: false
+    annotations:
+      sql_column: value_source_value
+      sql_type: varchar(50)
 
   # Person
   gender_concept_id:
@@ -164,8 +505,8 @@ slots:
 
   race_concept_id:
     description: >-
-      The race or ethnic background of the Person, as a standard concept in the
-      Race domain.
+      The race or ethnic background of the Person, as a standard concept in the Race
+      domain.
     range: integer
     required: true
     annotations:
@@ -194,15 +535,6 @@ slots:
       sql_column: location_id
       sql_type: integer
       foreign_key: location.location_id
-
-  provider_id:
-    description: The last known primary care provider (General Practitioner) of the Person.
-    range: integer
-    required: false
-    annotations:
-      sql_column: provider_id
-      sql_type: integer
-      foreign_key: provider.provider_id
 
   care_site_id:
     description: The Care Site where the Provider typically provides the primary care.
@@ -234,7 +566,9 @@ slots:
       sql_type: varchar(50)
 
   gender_source_concept_id:
-    description: The concept for the source gender value. Due to the small number of options, this tends to be zero.
+    description: >-
+      The concept for the source gender value. Due to the small number of options,
+      this tends to be zero.
     range: integer
     required: false
     annotations:
@@ -253,7 +587,9 @@ slots:
       sql_type: varchar(50)
 
   race_source_concept_id:
-    description: The concept for the source race value. Due to the small number of options, this tends to be zero.
+    description: >-
+      The concept for the source race value. Due to the small number of options,
+      this tends to be zero.
     range: integer
     required: false
     annotations:
@@ -272,11 +608,745 @@ slots:
       sql_type: varchar(50)
 
   ethnicity_source_concept_id:
-    description: The concept for the source ethnicity value. Due to the small number of options, this tends to be zero.
+    description: >-
+      The concept for the source ethnicity value. Due to the small number of
+      options, this tends to be zero.
     range: integer
     required: false
     annotations:
       sql_column: ethnicity_source_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  # ObservationPeriod
+  observation_period_id:
+    description: >-
+      A Person can have multiple discrete Observation Periods which are identified
+      by the Observation_Period_Id.
+    range: integer
+    required: true
+    annotations:
+      sql_column: observation_period_id
+      sql_type: integer
+
+  observation_period_start_date:
+    description: Use this date to determine the start date of the Observation Period.
+    range: date
+    required: true
+    annotations:
+      sql_column: observation_period_start_date
+      sql_type: date
+
+  observation_period_end_date:
+    description: >-
+      Use this date to determine the end date of the period for which we can assume
+      that all events for a Person are recorded.
+    range: date
+    required: true
+    annotations:
+      sql_column: observation_period_end_date
+      sql_type: date
+
+  period_type_concept_id:
+    description: >-
+      This field can be used to determine the provenance of the Observation Period
+      as in whether the period was determined from an insurance enrollment file, EHR
+      healthcare encounters, or other sources.
+    range: integer
+    required: true
+    annotations:
+      sql_column: period_type_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  # ConditionOccurrence
+  condition_occurrence_id:
+    description: >-
+      The unique key given to a condition record for a person. Refer to the ETL for
+      how duplicate conditions during the same visit were handled.
+    range: integer
+    required: true
+    annotations:
+      sql_column: condition_occurrence_id
+      sql_type: integer
+
+  condition_concept_id:
+    description: >-
+      The CONDITION_CONCEPT_ID field is recommended for primary use in analyses, and
+      must be used for network studies. This is the standard concept mapped from the
+      source value which represents a condition
+    range: integer
+    required: true
+    annotations:
+      sql_column: condition_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  condition_start_date:
+    description: Use this date to determine the start date of the condition
+    range: date
+    required: true
+    annotations:
+      sql_column: condition_start_date
+      sql_type: date
+
+  condition_start_datetime:
+    description: The date and time the condition started.
+    range: datetime
+    required: false
+    annotations:
+      sql_column: condition_start_datetime
+      sql_type: TIMESTAMP
+
+  condition_end_date:
+    description: Use this date to determine the end date of the condition
+    range: date
+    required: false
+    annotations:
+      sql_column: condition_end_date
+      sql_type: date
+
+  condition_end_datetime:
+    description: The date and time the condition ended.
+    range: datetime
+    required: false
+    annotations:
+      sql_column: condition_end_datetime
+      sql_type: TIMESTAMP
+
+  condition_type_concept_id:
+    description: >-
+      This field can be used to determine the provenance of the Condition record, as
+      in whether the condition was from an EHR system, insurance claim, registry, or
+      other sources.
+    range: integer
+    required: true
+    annotations:
+      sql_column: condition_type_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  condition_status_concept_id:
+    description: >-
+      This concept represents the point during the visit the diagnosis was given
+      (admitting diagnosis, final diagnosis), whether the diagnosis was determined
+      due to laboratory findings, if the diagnosis was exclusionary, or if it was a
+      preliminary diagnosis, among others.
+    range: integer
+    required: false
+    annotations:
+      sql_column: condition_status_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  condition_source_value:
+    description: >-
+      This field houses the verbatim value from the source data representing the
+      condition that occurred. For example, this could be an ICD10 or Read code.
+    range: string
+    required: false
+    annotations:
+      sql_column: condition_source_value
+      sql_type: varchar(50)
+
+  condition_source_concept_id:
+    description: >-
+      This is the concept representing the condition source value and may not
+      necessarily be standard. This field is discouraged from use in analysis
+      because it is not required to contain Standard Concepts that are used across
+      the OHDSI community, and should only be used when Standard Concepts do not
+      adequately represent the source detail for the Condition necessary for a given
+      analytic use case.
+    range: integer
+    required: false
+    annotations:
+      sql_column: condition_source_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  condition_status_source_value:
+    description: >-
+      This field houses the verbatim value from the source data representing the
+      condition status.
+    range: string
+    required: false
+    annotations:
+      sql_column: condition_status_source_value
+      sql_type: varchar(50)
+
+  # DrugExposure
+  drug_exposure_id:
+    description: >-
+      The unique key given to records of drug dispensings or administrations for a
+      person. Refer to the ETL for how duplicate drugs during the same visit were
+      handled.
+    range: integer
+    required: true
+    annotations:
+      sql_column: drug_exposure_id
+      sql_type: integer
+
+  drug_concept_id:
+    description: >-
+      The DRUG_CONCEPT_ID field is recommended for primary use in analyses, and must
+      be used for network studies. This is the standard concept mapped from the
+      source concept id which represents a drug product or molecule otherwise
+      introduced to the body. The drug concepts can have a varying degree of
+      information about drug strength and dose.
+    range: integer
+    required: true
+    annotations:
+      sql_column: drug_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  drug_exposure_start_date:
+    description: Use this date to determine the start date of the drug record.
+    range: date
+    required: true
+    annotations:
+      sql_column: drug_exposure_start_date
+      sql_type: date
+
+  drug_exposure_start_datetime:
+    description: The date and time the drug exposure started.
+    range: datetime
+    required: false
+    annotations:
+      sql_column: drug_exposure_start_datetime
+      sql_type: TIMESTAMP
+
+  drug_exposure_end_date:
+    description: >-
+      The DRUG_EXPOSURE_END_DATE denotes the day the drug exposure ended for the
+      patient.
+    range: date
+    required: true
+    annotations:
+      sql_column: drug_exposure_end_date
+      sql_type: date
+
+  drug_exposure_end_datetime:
+    description: The date and time the drug exposure ended.
+    range: datetime
+    required: false
+    annotations:
+      sql_column: drug_exposure_end_datetime
+      sql_type: TIMESTAMP
+
+  verbatim_end_date:
+    description: >-
+      This is the end date of the drug exposure as it appears in the source data, if
+      it is given
+    range: date
+    required: false
+    annotations:
+      sql_column: verbatim_end_date
+      sql_type: date
+
+  drug_type_concept_id:
+    description: >-
+      You can use the TYPE_CONCEPT_ID to delineate between prescriptions written vs.
+      prescriptions dispensed vs. medication history vs. patient-reported exposure,
+      etc.
+    range: integer
+    required: true
+    annotations:
+      sql_column: drug_type_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  refills:
+    description: >-
+      This is only filled in when the record is coming from a prescription written
+      this field is meant to represent intended refills at time of the prescription.
+    range: integer
+    required: false
+    annotations:
+      sql_column: refills
+      sql_type: integer
+
+  days_supply:
+    description: The number of days of supply of the drug, as given in the source data.
+    range: integer
+    required: false
+    annotations:
+      sql_column: days_supply
+      sql_type: integer
+
+  sig:
+    description: This is the verbatim instruction for the drug as written by the provider.
+    range: string
+    required: false
+    annotations:
+      sql_column: sig
+      sql_type: TEXT
+
+  route_concept_id:
+    description: >-
+      The route of administration of the drug, as a standard concept in the Route
+      domain.
+    range: integer
+    required: false
+    annotations:
+      sql_column: route_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  lot_number:
+    description: >-
+      An identifier assigned to a particular quantity or lot of drug product from
+      the manufacturer.
+    range: string
+    required: false
+    annotations:
+      sql_column: lot_number
+      sql_type: varchar(50)
+
+  drug_source_value:
+    description: >-
+      This field houses the verbatim value from the source data representing the
+      drug exposure that occurred. For example, this could be an NDC or Gemscript
+      code.
+    range: string
+    required: false
+    annotations:
+      sql_column: drug_source_value
+      sql_type: varchar(50)
+
+  drug_source_concept_id:
+    description: >-
+      This is the concept representing the drug source value and may not necessarily
+      be standard. This field is discouraged from use in analysis because it is not
+      required to contain Standard Concepts that are used across the OHDSI
+      community, and should only be used when Standard Concepts do not adequately
+      represent the source detail for the Drug necessary for a given analytic use
+      case.
+    range: integer
+    required: false
+    annotations:
+      sql_column: drug_source_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  route_source_value:
+    description: >-
+      This field houses the verbatim value from the source data representing the
+      drug route.
+    range: string
+    required: false
+    annotations:
+      sql_column: route_source_value
+      sql_type: varchar(50)
+
+  dose_unit_source_value:
+    description: >-
+      This field houses the verbatim value from the source data representing the
+      dose unit of the drug given.
+    range: string
+    required: false
+    annotations:
+      sql_column: dose_unit_source_value
+      sql_type: varchar(50)
+
+  # ProcedureOccurrence
+  procedure_occurrence_id:
+    description: >-
+      The unique key given to a procedure record for a person. Refer to the ETL for
+      how duplicate procedures during the same visit were handled.
+    range: integer
+    required: true
+    annotations:
+      sql_column: procedure_occurrence_id
+      sql_type: integer
+
+  procedure_concept_id:
+    description: >-
+      The PROCEDURE_CONCEPT_ID field is recommended for primary use in analyses, and
+      must be used for network studies. This is the standard concept mapped from the
+      source value which represents a procedure
+    range: integer
+    required: true
+    annotations:
+      sql_column: procedure_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  procedure_date:
+    description: Use this date to determine the date the procedure started.
+    range: date
+    required: true
+    annotations:
+      sql_column: procedure_date
+      sql_type: date
+
+  procedure_datetime:
+    description: The date and time the procedure started.
+    range: datetime
+    required: false
+    annotations:
+      sql_column: procedure_datetime
+      sql_type: TIMESTAMP
+
+  procedure_end_date:
+    description: Use this field to house the date that the procedure ended.
+    range: date
+    required: false
+    annotations:
+      sql_column: procedure_end_date
+      sql_type: date
+
+  procedure_end_datetime:
+    description: Use this field to house the datetime that the procedure ended.
+    range: datetime
+    required: false
+    annotations:
+      sql_column: procedure_end_datetime
+      sql_type: TIMESTAMP
+
+  procedure_type_concept_id:
+    description: >-
+      This field can be used to determine the provenance of the Procedure record, as
+      in whether the procedure was from an EHR system, insurance claim, registry, or
+      other sources.
+    range: integer
+    required: true
+    annotations:
+      sql_column: procedure_type_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  modifier_concept_id:
+    description: >-
+      The modifiers are intended to give additional information about the procedure
+      but as of now the vocabulary is under review.
+    range: integer
+    required: false
+    annotations:
+      sql_column: modifier_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  procedure_source_value:
+    description: >-
+      This field houses the verbatim value from the source data representing the
+      procedure that occurred. For example, this could be an CPT4 or OPCS4 code.
+    range: string
+    required: false
+    annotations:
+      sql_column: procedure_source_value
+      sql_type: varchar(50)
+
+  procedure_source_concept_id:
+    description: >-
+      This is the concept representing the procedure source value and may not
+      necessarily be standard. This field is discouraged from use in analysis
+      because it is not required to contain Standard Concepts that are used across
+      the OHDSI community, and should only be used when Standard Concepts do not
+      adequately represent the source detail for the Procedure necessary for a given
+      analytic use case.
+    range: integer
+    required: false
+    annotations:
+      sql_column: procedure_source_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  modifier_source_value:
+    description: >-
+      This field houses the verbatim value from the source data representing the
+      modifier code for the procedure that occurred.
+    range: string
+    required: false
+    annotations:
+      sql_column: modifier_source_value
+      sql_type: varchar(50)
+
+  # Measurement
+  measurement_id:
+    description: >-
+      The unique key given to a Measurement record for a Person. Refer to the ETL
+      for how duplicate Measurements during the same Visit were handled.
+    range: integer
+    required: true
+    annotations:
+      sql_column: measurement_id
+      sql_type: integer
+
+  measurement_concept_id:
+    description: >-
+      The MEASUREMENT_CONCEPT_ID field is recommended for primary use in analyses,
+      and must be used for network studies. This is the standard concept mapped from
+      the source value which represents a measurement.
+    range: integer
+    required: true
+    annotations:
+      sql_column: measurement_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  measurement_date:
+    description: Use this date to determine the date of the measurement.
+    range: date
+    required: true
+    annotations:
+      sql_column: measurement_date
+      sql_type: date
+
+  measurement_datetime:
+    description: The date and time of the measurement.
+    range: datetime
+    required: false
+    annotations:
+      sql_column: measurement_datetime
+      sql_type: TIMESTAMP
+
+  measurement_time:
+    description: >-
+      The time of the measurement. Kept for backwards compatibility: use
+      measurement_datetime.
+    range: string
+    required: false
+    annotations:
+      sql_column: measurement_time
+      sql_type: varchar(10)
+
+  measurement_type_concept_id:
+    description: >-
+      This field can be used to determine the provenance of the Measurement record,
+      as in whether the measurement was from an EHR system, insurance claim,
+      registry, or other sources.
+    range: integer
+    required: true
+    annotations:
+      sql_column: measurement_type_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  operator_concept_id:
+    description: >-
+      The meaning of Concept [4172703](https://athena.ohdsi.org/search-
+      terms/terms/4172703) for '=' is identical to omission of a OPERATOR_CONCEPT_ID
+      value. Since the use of this field is rare, it's important when devising
+      analyses to not to forget testing for the content of this field for values
+      different from =.
+    range: integer
+    required: false
+    annotations:
+      sql_column: operator_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  range_low:
+    description: >-
+      Ranges have the same unit as the VALUE_AS_NUMBER. These ranges are provided by
+      the source and should remain NULL if not given.
+    range: float
+    required: false
+    annotations:
+      sql_column: range_low
+      sql_type: NUMERIC
+
+  range_high:
+    description: >-
+      Ranges have the same unit as the VALUE_AS_NUMBER. These ranges are provided by
+      the source and should remain NULL if not given.
+    range: float
+    required: false
+    annotations:
+      sql_column: range_high
+      sql_type: NUMERIC
+
+  measurement_source_value:
+    description: >-
+      This field contains the exact value from the source data that represents the
+      measurement that occurred.
+    range: string
+    required: false
+    annotations:
+      sql_column: measurement_source_value
+      sql_type: varchar(50)
+
+  measurement_source_concept_id:
+    description: >-
+      This is the concept representing the MEASUREMENT_SOURCE_VALUE and may not
+      necessarily be standard. This field is discouraged from use in analysis
+      because it is not required to contain Standard Concepts that are used across
+      the OHDSI community, and should only be used when Standard Concepts do not
+      adequately represent the source detail for the Measurement necessary for a
+      given analytic use case.
+    range: integer
+    required: false
+    annotations:
+      sql_column: measurement_source_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  unit_source_concept_id:
+    description: >-
+      "This is the concept representing the UNIT_SOURCE_VALUE and may not
+      necessarily be standard. This field is discouraged from use in analysis
+      because it is not required to contain Standard Concepts that are used across
+      the OHDSI community, and should only be used when Standard Concepts do not
+      adequately represent the source detail for the Measurement necessary for a
+      given analytic use case.
+    range: integer
+    required: false
+    annotations:
+      sql_column: unit_source_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  measurement_event_id:
+    description: >-
+      If the Measurement record is related to another record in the database, this
+      field is the primary key of the linked record.
+    range: integer
+    required: false
+    annotations:
+      sql_column: measurement_event_id
+      sql_type: integer
+
+  meas_event_field_concept_id:
+    description: >-
+      If the Measurement record is related to another record in the database, this
+      field is the CONCEPT_ID that identifies which table the primary key of the
+      linked record came from.
+    range: integer
+    required: false
+    annotations:
+      sql_column: meas_event_field_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  # Observation
+  observation_id:
+    description: >-
+      The unique key given to an Observation record for a Person. Refer to the ETL
+      for how duplicate Observations during the same Visit were handled.
+    range: integer
+    required: true
+    annotations:
+      sql_column: observation_id
+      sql_type: integer
+
+  observation_concept_id:
+    description: >-
+      The OBSERVATION_CONCEPT_ID field is recommended for primary use in analyses,
+      and must be used for network studies.
+    range: integer
+    required: true
+    annotations:
+      sql_column: observation_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  observation_date:
+    description: >-
+      The date of when the Observation was obtained. Depending on what the
+      Observation represents this could be the date of a lab test, the date of a
+      survey, or the date a patient's family history was taken.
+    range: date
+    required: true
+    annotations:
+      sql_column: observation_date
+      sql_type: date
+
+  observation_datetime:
+    description: The date and time of the observation.
+    range: datetime
+    required: false
+    annotations:
+      sql_column: observation_datetime
+      sql_type: TIMESTAMP
+
+  observation_type_concept_id:
+    description: >-
+      This field can be used to determine the provenance of the Observation record,
+      as in whether the measurement was from an EHR system, insurance claim,
+      registry, or other sources.
+    range: integer
+    required: true
+    annotations:
+      sql_column: observation_type_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  value_as_string:
+    description: >-
+      This is the categorical value of the Result of the Observation, if applicable
+      and available.
+    range: string
+    required: false
+    annotations:
+      sql_column: value_as_string
+      sql_type: varchar(60)
+
+  qualifier_concept_id:
+    description: >-
+      This field contains all attributes specifying the clinical fact further, such
+      as as degrees, severities, drug-drug interaction alerts etc.
+    range: integer
+    required: false
+    annotations:
+      sql_column: qualifier_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  observation_source_value:
+    description: >-
+      This field houses the verbatim value from the source data representing the
+      Observation that occurred. For example, this could be an ICD10 or Read code.
+    range: string
+    required: false
+    annotations:
+      sql_column: observation_source_value
+      sql_type: varchar(50)
+
+  observation_source_concept_id:
+    description: >-
+      This is the concept representing the OBSERVATION_SOURCE_VALUE and may not
+      necessarily be standard. This field is discouraged from use in analysis
+      because it is not required to contain Standard Concepts that are used across
+      the OHDSI community, and should only be used when Standard Concepts do not
+      adequately represent the source detail for the Observation necessary for a
+      given analytic use case.
+    range: integer
+    required: false
+    annotations:
+      sql_column: observation_source_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  qualifier_source_value:
+    description: >-
+      This field houses the verbatim value from the source data representing the
+      qualifier of the Observation that occurred.
+    range: string
+    required: false
+    annotations:
+      sql_column: qualifier_source_value
+      sql_type: varchar(50)
+
+  observation_event_id:
+    description: >-
+      If the Observation record is related to another record in the database, this
+      field is the primary key of the linked record.
+    range: integer
+    required: false
+    annotations:
+      sql_column: observation_event_id
+      sql_type: integer
+
+  obs_event_field_concept_id:
+    description: >-
+      If the Observation record is related to another record in the database, this
+      field is the CONCEPT_ID that identifies which table the primary key of the
+      linked record came from.
+    range: integer
+    required: false
+    annotations:
+      sql_column: obs_event_field_concept_id
       sql_type: integer
       foreign_key: concept.concept_id
 
@@ -335,3 +1405,199 @@ slots:
       sql_column: cause_source_concept_id
       sql_type: integer
       foreign_key: concept.concept_id
+
+  # Specimen
+  specimen_id:
+    description: Unique identifier for each specimen.
+    range: integer
+    required: true
+    annotations:
+      sql_column: specimen_id
+      sql_type: integer
+
+  specimen_concept_id:
+    description: The type of specimen, as a standard concept in the Specimen domain.
+    range: integer
+    required: true
+    annotations:
+      sql_column: specimen_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  specimen_type_concept_id:
+    description: >-
+      The provenance of the specimen record, as a concept in the Type Concept
+      domain.
+    range: integer
+    required: true
+    annotations:
+      sql_column: specimen_type_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  specimen_date:
+    description: The date the specimen was collected.
+    range: date
+    required: true
+    annotations:
+      sql_column: specimen_date
+      sql_type: date
+
+  specimen_datetime:
+    description: The date and time the specimen was collected.
+    range: datetime
+    required: false
+    annotations:
+      sql_column: specimen_datetime
+      sql_type: TIMESTAMP
+
+  anatomic_site_concept_id:
+    description: This is the site on the body where the specimen is from.
+    range: integer
+    required: false
+    annotations:
+      sql_column: anatomic_site_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  disease_status_concept_id:
+    description: The disease status of the specimen, as a standard concept.
+    range: integer
+    required: false
+    annotations:
+      sql_column: disease_status_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  specimen_source_id:
+    description: This is the identifier for the specimen from the source system.
+    range: string
+    required: false
+    annotations:
+      sql_column: specimen_source_id
+      sql_type: varchar(50)
+
+  specimen_source_value:
+    description: The verbatim value from the source data that represents the specimen.
+    range: string
+    required: false
+    annotations:
+      sql_column: specimen_source_value
+      sql_type: varchar(50)
+
+  anatomic_site_source_value:
+    description: >-
+      The verbatim value from the source data that represents the anatomic site of
+      the specimen.
+    range: string
+    required: false
+    annotations:
+      sql_column: anatomic_site_source_value
+      sql_type: varchar(50)
+
+  disease_status_source_value:
+    description: >-
+      The verbatim value from the source data that represents the disease status of
+      the specimen.
+    range: string
+    required: false
+    annotations:
+      sql_column: disease_status_source_value
+      sql_type: varchar(50)
+
+  # CdmSource
+  cdm_source_name:
+    description: The name of the CDM instance.
+    range: string
+    required: true
+    annotations:
+      sql_column: cdm_source_name
+      sql_type: varchar(255)
+
+  cdm_source_abbreviation:
+    description: The abbreviation of the CDM instance.
+    range: string
+    required: true
+    annotations:
+      sql_column: cdm_source_abbreviation
+      sql_type: varchar(25)
+
+  cdm_holder:
+    description: The holder of the CDM instance.
+    range: string
+    required: true
+    annotations:
+      sql_column: cdm_holder
+      sql_type: varchar(255)
+
+  source_description:
+    description: The description of the CDM instance.
+    range: string
+    required: false
+    annotations:
+      sql_column: source_description
+      sql_type: TEXT
+
+  source_documentation_reference:
+    description: >-
+      Refers to a publication or web resource describing the source data, e.g. a data
+      dictionary.
+    range: string
+    required: false
+    annotations:
+      sql_column: source_documentation_reference
+      sql_type: varchar(255)
+
+  cdm_etl_reference:
+    description: Version of the ETL script used, e.g. a link to the Git release.
+    range: string
+    required: false
+    annotations:
+      sql_column: cdm_etl_reference
+      sql_type: varchar(255)
+
+  source_release_date:
+    description: >-
+      The date the data was extracted from the source system. In some systems that is
+      the same as the date the ETL was run. Typically the latest event date in the
+      source is on the source_release_date.
+    range: date
+    required: true
+    annotations:
+      sql_column: source_release_date
+      sql_type: date
+
+  cdm_release_date:
+    description: >-
+      The date the ETL script was completed. Typically this is after the
+      source_release_date.
+    range: date
+    required: true
+    annotations:
+      sql_column: cdm_release_date
+      sql_type: date
+
+  cdm_version:
+    description: Version of the OMOP CDM used, as a string, e.g. v5.4.
+    range: string
+    required: false
+    annotations:
+      sql_column: cdm_version
+      sql_type: varchar(10)
+
+  cdm_version_concept_id:
+    description: The concept that represents the version of the CDM.
+    range: integer
+    required: true
+    annotations:
+      sql_column: cdm_version_concept_id
+      sql_type: integer
+      foreign_key: concept.concept_id
+
+  vocabulary_version:
+    description: Version of the OMOP standardised vocabularies loaded.
+    range: string
+    required: true
+    annotations:
+      sql_column: vocabulary_version
+      sql_type: varchar(20)
