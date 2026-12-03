@@ -29,6 +29,10 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/Death/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
          <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/Decimal/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
@@ -65,6 +69,10 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/Person/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
          <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/Sparqlpath/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
@@ -85,7 +93,103 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/birth_datetime/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/care_site_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/cause_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/cause_source_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/cause_source_value/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/day_of_birth/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/death_date/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/death_datetime/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/death_type_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/ethnicity_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/ethnicity_source_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/ethnicity_source_value/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/gender_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/gender_source_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/gender_source_value/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/location_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/month_of_birth/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
          <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/omop/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/person_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/person_source_value/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/provider_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/race_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/race_source_concept_id/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/race_source_value/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://health-informatics-uon.github.io/nuh-data-omop/schema/year_of_birth/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
 </urlset>
