@@ -17,7 +17,7 @@ on:
 
 jobs:
   release:
-    uses: health-informatics-uon/workflows/.github/workflows/semantic-release.yml@1.10.0
+    uses: health-informatics-uon/workflows/.github/workflows/semantic-release.yml@1.11.3
     with:
       node-version: "24"
     secrets: inherit
@@ -27,7 +27,7 @@ jobs:
   gateway:
     needs: release
     if: needs.release.outputs.release-created == 'true'
-    uses: health-informatics-uon/workflows/.github/workflows/gateway.yml@1.11.1
+    uses: health-informatics-uon/workflows/.github/workflows/gateway.yml@1.11.3
     permissions:
       contents: read
     with:

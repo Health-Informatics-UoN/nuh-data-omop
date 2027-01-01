@@ -8,7 +8,7 @@ on:
 
 jobs:
   gateway:
-    uses: health-informatics-uon/workflows/.github/workflows/gateway.yml@1.11.1
+    uses: health-informatics-uon/workflows/.github/workflows/gateway.yml@1.11.3
     permissions:
       contents: read
     with:
